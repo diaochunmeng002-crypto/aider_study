@@ -983,6 +983,8 @@ class Model(ModelSettings):
             os.environ[openai_api_key] = token
 
     def send_completion(self, messages, functions, stream, temperature=None):
+        from aider.llm_exchanges import start_llm_exchange
+
         if os.environ.get("AIDER_SANITY_CHECK_TURNS"):
             sanity_check_messages(messages)
 
@@ -1033,7 +1035,19 @@ class Model(ModelSettings):
 
             self.github_copilot_token_to_open_ai_key(kwargs["extra_headers"])
 
-        res = litellm.completion(**kwargs)
+        exchange = start_llm_exchange(self.name, stream)
+        exchange.write_request(kwargs)
+        try:
+            res = litellm.completion(**kwargs)
+        except BaseException as err:
+            exchange.fail(err)
+            raise
+
+        if stream:
+            res = exchange.wrap_stream(res)
+        else:
+            exchange.write_response(res)
+            exchange.success()
         return hash_object, res
 
     def simple_send_with_retries(self, messages):

@@ -1368,17 +1368,35 @@ class Coder:
 
                 kwargs = dict(self.main_model.extra_params) or dict()
                 kwargs["max_tokens"] = 1
+                kwargs["messages"] = self.cache_warming_chunks.cacheable_messages()
 
+                from aider.llm_exchanges import start_llm_exchange
+
+                exchange = start_llm_exchange(self.main_model.name, False)
+                exchange.write_request(
+                    {
+                        "model": self.main_model.name,
+                        "stream": False,
+                        **kwargs,
+                    }
+                )
                 try:
                     completion = litellm.completion(
                         model=self.main_model.name,
-                        messages=self.cache_warming_chunks.cacheable_messages(),
+                        messages=kwargs["messages"],
                         stream=False,
-                        **kwargs,
+                        **{
+                            key: value
+                            for key, value in kwargs.items()
+                            if key not in {"model", "stream", "messages"}
+                        },
                     )
                 except Exception as err:
+                    exchange.fail(err)
                     self.io.tool_warning(f"Cache warming error: {str(err)}")
                     continue
+                exchange.write_response(completion)
+                exchange.success()
 
                 cache_hit_tokens = getattr(
                     completion.usage, "prompt_cache_hit_tokens", 0
