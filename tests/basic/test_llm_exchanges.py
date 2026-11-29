@@ -1,0 +1,128 @@
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+
+from aider import models as models_module
+from aider.llm_exchanges import (
+    LLMExchangeLogger,
+    configure_llm_exchange_root,
+)
+
+
+class TestLLMExchanges(unittest.TestCase):
+    def setUp(self):
+        self.temp_dir = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp_dir.name)
+
+    def tearDown(self):
+        self.temp_dir.cleanup()
+
+    def test_exchange_writes_request_response_pair(self):
+        logger = LLMExchangeLogger(self.root, model="test-model", stream=False)
+        logger.write_request(
+            {
+                "model": "test-model",
+                "messages": [{"role": "user", "content": "hello"}],
+            }
+        )
+        logger.write_response({"choices": [{"message": {"content": "world"}}]})
+        logger.success()
+
+        self.assertIsNotNone(logger.request_path)
+        self.assertIsNotNone(logger.response_path)
+        self.assertEqual(
+            logger.request_path.name.replace("req_", ""),
+            logger.response_path.name.replace("res_", ""),
+        )
+        self.assertEqual(logger.request_path.parent, logger.response_path.parent)
+        self.assertEqual("llm_exchanges", logger.request_path.parent.parent.name)
+        self.assertRegex(logger.request_path.parent.name, r"^\d{8}_\d{6}(?:_\d{3})?$")
+
+        request_text = logger.request_path.read_text(encoding="utf-8")
+        response_text = logger.response_path.read_text(encoding="utf-8")
+        self.assertIn("hello", request_text)
+        self.assertIn("world", response_text)
+        self.assertIn(f"Session: {logger.request_path.parent.name}", request_text)
+        self.assertIn(f"Session: {logger.request_path.parent.name}", response_text)
+        self.assertIn("## Status\nsuccess", response_text)
+
+    def test_stream_exchange_logs_raw_chunks_and_text(self):
+        first = SimpleNamespace(
+            choices=[
+                SimpleNamespace(
+                    delta=SimpleNamespace(
+                        content="hel",
+                        reasoning_content=None,
+                        reasoning=None,
+                    )
+                )
+            ]
+        )
+        second = SimpleNamespace(
+            choices=[
+                SimpleNamespace(
+                    delta=SimpleNamespace(
+                        content="lo",
+                        reasoning_content="think",
+                        reasoning=None,
+                    )
+                )
+            ]
+        )
+
+        logger = LLMExchangeLogger(self.root, model="test-model", stream=True)
+        logger.write_request({"messages": [{"role": "user", "content": "hello"}]})
+        self.assertEqual(list(logger.wrap_stream([first, second])), [first, second])
+
+        response_text = logger.response_path.read_text(encoding="utf-8")
+        self.assertIn("Raw stream chunks", response_text)
+        self.assertIn("## Concatenated content\nhello", response_text)
+        self.assertIn("## Concatenated reasoning\nthink", response_text)
+        self.assertIn("## Status\nsuccess", response_text)
+
+    def test_same_second_exchanges_use_distinct_pairs(self):
+        first = LLMExchangeLogger(self.root, model="test-model", stream=False)
+        second = LLMExchangeLogger(self.root, model="test-model", stream=False)
+
+        self.assertNotEqual(first.request_path, second.request_path)
+        self.assertNotEqual(first.response_path, second.response_path)
+        self.assertEqual(first.request_path.parent, second.request_path.parent)
+
+        first.success()
+        second.success()
+
+    def test_model_completion_uses_configured_exchange_root(self):
+        model = models_module.Model.__new__(models_module.Model)
+        model.name = "test-model"
+        model.verbose = False
+        model.use_temperature = False
+        model.extra_params = {}
+        model.is_deepseek_r1 = lambda: False
+        model.is_ollama = lambda: False
+
+        original_completion = models_module.litellm.completion
+        models_module.litellm.completion = lambda **_kwargs: {
+            "choices": [{"message": {"content": "logged response"}}]
+        }
+        configure_llm_exchange_root(self.root)
+        try:
+            _hash, response = model.send_completion(
+                [{"role": "user", "content": "logged request"}],
+                functions=None,
+                stream=False,
+            )
+        finally:
+            models_module.litellm.completion = original_completion
+            configure_llm_exchange_root(None)
+
+        self.assertIn("logged response", str(response))
+        exchange_files = list((self.root / "llm_exchanges").rglob("*.txt"))
+        self.assertEqual(2, len(exchange_files))
+        combined = "\n".join(path.read_text(encoding="utf-8") for path in exchange_files)
+        self.assertIn("logged request", combined)
+        self.assertIn("logged response", combined)
+
+
+if __name__ == "__main__":
+    unittest.main()
