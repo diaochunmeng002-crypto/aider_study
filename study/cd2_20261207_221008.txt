@@ -1,0 +1,30 @@
+Aider Visual Studio F5 调试启动 (CD2)
+工作目录：C:\Code\AI\aider_study
+调试入口：aider.main:main（launcher 等价于 python -m aider）
+
+[已写入]
+文件：aider_debug_launcher.py
+文件：.vs/launch.vs.json
+配置：Aider: python -m aider (F5)
+
+[怎么启动]
+1. 用 Visual Studio 打开文件夹 C:\Code\AI\aider_study。
+2. 确认工具栏选择的 Python 环境是 Python 3.12 (64-bit)。
+3. 若下拉框显示 Select Startup Item，右键 aider_debug_launcher.py，选择 Set as Startup Item。
+4. 在启动项下拉框中选择 Aider: python -m aider (F5)。
+5. 在 aider/main.py 或 Coder 源码中设置断点。
+6. 按 F5。
+
+[依据]
+- pyproject.toml:26-27 定义正式入口 aider.main:main。
+- aider/__main__.py:1-3 使用同一 main。
+- Aider 会自动读取项目根目录 .env。
+
+[不要做]
+- 不要把调试入口改成直接执行 aider/__main__.py；该文件含相对导入。
+- 不需要 --debugwait；F5 由 Visual Studio 直接启动调试器。
+
+[备注]
+- Visual Studio 的 launch 配置保存在 .vs/launch.vs.json。
+- .vs 下其他缓存仍由 Git 忽略。
+- 已在当前 Visual Studio 工作区实际按 F5 验证进入 Running 调试状态。
