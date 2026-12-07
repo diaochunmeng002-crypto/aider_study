@@ -13,17 +13,19 @@ EXCHANGE_DIR_NAME = "llm_exchanges"
 _exchange_root: Path | None = None
 _session_root: Path | None = None
 _session_dir: Path | None = None
+_session_sequence = 0
 _session_lock = threading.Lock()
 
 
 def configure_llm_exchange_root(root: str | Path | None) -> None:
     """Set the project root used for per-call LLM request/response logs."""
-    global _exchange_root, _session_root, _session_dir
+    global _exchange_root, _session_root, _session_dir, _session_sequence
     new_root = Path(root).resolve() if root else None
     with _session_lock:
         if new_root != _exchange_root:
             _session_root = None
             _session_dir = None
+            _session_sequence = 0
         _exchange_root = new_root
 
 
@@ -35,12 +37,13 @@ def start_llm_exchange(model: str, stream: bool, root: str | Path | None = None)
 
 
 def _get_session_dir(root: Path) -> Path:
-    global _session_root, _session_dir
+    global _session_root, _session_dir, _session_sequence
     root = root.resolve()
     with _session_lock:
         if _session_root != root:
             _session_root = root
             _session_dir = None
+            _session_sequence = 0
         if _session_dir is not None:
             return _session_dir
 
@@ -57,6 +60,13 @@ def _get_session_dir(root: Path) -> Path:
             _session_dir = session_dir
             return session_dir
         raise OSError(f"Unable to allocate LLM exchange session in {exchange_root}")
+
+
+def _next_exchange_sequence() -> int:
+    global _session_sequence
+    with _session_lock:
+        _session_sequence += 1
+        return _session_sequence
 
 
 def _json_value(value: Any) -> Any:
@@ -143,12 +153,11 @@ class LLMExchangeLogger:
 
     def _open_files(self, root: Path) -> None:
         log_dir = _get_session_dir(root)
-        timestamp = self.timestamp.strftime("%Y%m%d_%H%M%S")
-
-        for suffix in range(1000):
-            base = timestamp if suffix == 0 else f"{timestamp}_{suffix:03d}"
-            request_path = log_dir / f"req_{base}.txt"
-            response_path = log_dir / f"res_{base}.txt"
+        for _ in range(1000):
+            sequence = _next_exchange_sequence()
+            base = f"{sequence:06d}"
+            request_path = log_dir / f"{base}_req.txt"
+            response_path = log_dir / f"{base}_res.txt"
             try:
                 request_file = request_path.open("x", encoding="utf-8")
             except FileExistsError:

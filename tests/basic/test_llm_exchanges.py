@@ -31,9 +31,11 @@ class TestLLMExchanges(unittest.TestCase):
 
         self.assertIsNotNone(logger.request_path)
         self.assertIsNotNone(logger.response_path)
+        self.assertRegex(logger.request_path.name, r"^\d{6}_req\.txt$")
+        self.assertRegex(logger.response_path.name, r"^\d{6}_res\.txt$")
         self.assertEqual(
-            logger.request_path.name.replace("req_", ""),
-            logger.response_path.name.replace("res_", ""),
+            logger.request_path.stem.removesuffix("_req"),
+            logger.response_path.stem.removesuffix("_res"),
         )
         self.assertEqual(logger.request_path.parent, logger.response_path.parent)
         self.assertEqual("llm_exchanges", logger.request_path.parent.parent.name)
