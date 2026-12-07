@@ -1,0 +1,19 @@
+{
+  "version": "0.2.1",
+  "defaults": {},
+  "configurations": [
+    {
+      "type": "python",
+      "interpreter": "(default)",
+      "interpreterArguments": "",
+      "scriptArguments": "",
+      "env": {},
+      "nativeDebug": false,
+      "webBrowserUrl": "",
+      "project": "aider_debug_launcher.py",
+      "projectTarget": "",
+      "name": "Aider: python -m aider (F5)",
+      "workingDirectory": "."
+    }
+  ]
+}
