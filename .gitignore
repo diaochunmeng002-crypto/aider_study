@@ -1,5 +1,6 @@
 .DS_Store
-.vs/
+.vs/*
+!.vs/launch.vs.json
 .vscode/
 aider.code-workspace
 *.pyc
@@ -19,3 +20,4 @@ aider/_version.py
 tmp.benchmarks/
 .docker_bash_history
 .env
+llm_exchanges/
