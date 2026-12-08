@@ -27,6 +27,7 @@ from aider.commands import Commands, SwitchCoder
 from aider.copypaste import ClipboardWatcher
 from aider.deprecated import handle_deprecated_model_args
 from aider.debugwait import apply_debugwait
+from aider.encoding import configure_utf8_stdio
 from aider.format_settings import format_settings, scrub_sensitive_info
 from aider.history import ChatSummary
 from aider.io import InputOutput
@@ -451,6 +452,8 @@ def sanity_check_repo(repo, io):
 
 
 def main(argv=None, input=None, output=None, force_git_root=None, return_coder=False):
+    configure_utf8_stdio()
+
     if argv is None:
         argv = sys.argv[1:]
     else:
