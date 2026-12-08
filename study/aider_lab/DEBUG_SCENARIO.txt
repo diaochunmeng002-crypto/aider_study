@@ -1,0 +1,64 @@
+Aider Debug Lab
+工作目录：C:\Code\AI\aider_study
+
+启动：
+python -m aider --auto-test --test-cmd "python -m unittest discover -s study\aider_lab -p test_*.py -v" --verbose
+
+1. 配置和上下文
+/settings
+/tokens
+/map
+/add study\aider_lab\calculator.py study\aider_lab\test_calculator.py
+
+对应逻辑：配置、模型选择、Token 统计、RepoMap、文件上下文。
+
+2. 只回答不改文件
+只根据当前上下文解释 calculator.py 中 add 和 divide 的行为，以及测试覆盖了哪些情况。不要修改任何文件。
+
+对应逻辑：run_one、format_chat_chunks、send_message、LLM 响应、无编辑分支。
+
+3. 修改、提交、lint 和测试
+只修改 study/aider_lab/calculator.py：为 add 和 divide 添加类型检查，非 int/float 参数抛出 TypeError；保持现有测试行为不变，不要修改测试文件。
+
+允许修改时输入：y
+然后执行：
+/diff
+/test
+
+对应逻辑：get_edits、apply_updates、allowed_to_edit、apply_edits、auto_commit、lint、test。
+
+4. 测试失败和反射修复
+只修改 study/aider_lab/calculator.py，把 add 暂时改成 return a - b，用于验证自动测试失败链路。不要修改测试文件。
+
+测试失败后输入：y
+
+对应逻辑：test_errors、reflected_message、run_one 反射循环、第二次 LLM 请求。
+观察 llm_exchanges\<会话目录>\ 中同一用户轮次的多组 00000N_req/res 文件。
+
+5. undo、模式和 shell
+/diff
+/undo
+/undo
+/ask
+如果以后要增加 multiply 函数，需要修改哪些文件？说明测试边界，不要改代码。
+/code
+!python -m unittest discover -s study\aider_lab -p test_*.py -v
+
+对应逻辑：Git 提交撤销、SwitchCoder、模式切换、Commands.cmd_run、run_cmd。
+
+6. 清理历史
+/drop study\aider_lab\test_calculator.py
+/clear
+请复述我们之前讨论过的修改内容。
+
+模型不应再引用已清除的聊天历史。
+
+最后：
+/reset
+/exit
+
+/reset 只清空聊天和文件上下文，不删除磁盘文件。
+
+主要观察：
+cur_messages、done_messages、messages、partial_response_content、
+apply_updates、auto_commit、reflected_message、Coder 切换。
