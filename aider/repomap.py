@@ -285,7 +285,7 @@ class RepoMap:
             language = get_language(lang)
             parser = get_parser(lang)
         except Exception as err:
-            print(f"Skipping file {fname}: {err}")
+            self.io.tool_warning(f"Skipping {rel_fname} in repo map: {err}")
             return
 
         query_scm = get_scm_fname(lang)
@@ -296,10 +296,15 @@ class RepoMap:
         code = self.io.read_text(fname)
         if not code:
             return
-        tree = parser.parse(bytes(code, "utf-8"))
 
-        # Run the tags queries
-        captures = self._run_captures(Query(language, query_scm), tree.root_node)
+        try:
+            tree = parser.parse(bytes(code, "utf-8"))
+
+            # Run the tags queries
+            captures = self._run_captures(Query(language, query_scm), tree.root_node)
+        except Exception as err:
+            self.io.tool_warning(f"Skipping {rel_fname} in repo map: {err}")
+            return
 
         captures_by_tag = defaultdict(list)
         matches = []
@@ -722,19 +727,23 @@ class RepoMap:
             if not code.endswith("\n"):
                 code += "\n"
 
-            context = TreeContext(
-                rel_fname,
-                code,
-                color=False,
-                line_number=False,
-                child_context=False,
-                last_line=False,
-                margin=0,
-                mark_lois=False,
-                loi_pad=0,
-                # header_max=30,
-                show_top_of_file_parent_scope=False,
-            )
+            try:
+                context = TreeContext(
+                    rel_fname,
+                    code,
+                    color=False,
+                    line_number=False,
+                    child_context=False,
+                    last_line=False,
+                    margin=0,
+                    mark_lois=False,
+                    loi_pad=0,
+                    # header_max=30,
+                    show_top_of_file_parent_scope=False,
+                )
+            except Exception as err:
+                self.io.tool_warning(f"Skipping {rel_fname} in repo map: {err}")
+                return ""
             self.tree_context_cache[rel_fname] = {"context": context, "mtime": mtime}
 
         context = self.tree_context_cache[rel_fname]["context"]
