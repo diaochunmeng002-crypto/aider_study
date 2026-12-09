@@ -1,64 +1,288 @@
 Aider Debug Lab
 工作目录：C:\Code\AI\aider_study
 
-启动：
+新机器首次配置：
+- Python 版本：>=3.10,<3.15。
+- 安装依赖：python -m pip install -e .
+- 创建 .env，配置 AIDER_MODEL 和所选 provider 的 API Key。
+- .env 不会提交，必须由每个使用者自行配置。
+- Visual Studio F5 首次使用时，可能需要右键 aider_debug_launcher.py
+  并选择 Set as Startup Item。
+- 本场景的自动测试需要下面终端启动命令；当前 F5 配置没有 --auto-test。
+
+说明：
+- 除非以 ! 开头，下面的“输入”都是发送到 Aider 的聊天内容。
+- 一次只执行一个步骤，方便断点和变量观察。
+- 建议断点：aider/main.py、models.py、commands.py、
+  coders/base_coder.py、repo.py、io.py。
+
+
+开始
+
+在项目根目录启动：
 python -m aider --auto-test --test-cmd "python -m unittest discover -s study\aider_lab -p test_*.py -v" --verbose
 
-1. 配置和上下文
+Visual Studio 也可以直接 F5，但当前 F5 配置没有 --auto-test 参数。
+
+
+1. 查看配置和上下文
+
+依次输入：
+
 /settings
+
 /tokens
+
 /map
+
 /add study\aider_lab\calculator.py study\aider_lab\test_calculator.py
 
-对应逻辑：配置、模型选择、Token 统计、RepoMap、文件上下文。
+查看单个文件的函数结构：
 
-2. 只回答不改文件
-只根据当前上下文解释 calculator.py 中 add 和 divide 的行为，以及测试覆盖了哪些情况。不要修改任何文件。
+!grep-ast --no-color -n "def " study/aider_lab/calculator.py
 
-对应逻辑：run_one、format_chat_chunks、send_message、LLM 响应、无编辑分支。
+对应逻辑：
+参数和模型配置、Token 统计、RepoMap、abs_fnames、chat_files。
 
-3. 修改、提交、lint 和测试
+
+2. 用 /ask 只回答，不修改文件
+
+先切换到只问答模式：
+
+/ask
+
+然后输入：
+
+只根据当前上下文解释 study/aider_lab/calculator.py 中 add 和 divide 的行为，以及测试覆盖了哪些情况。不要修改任何文件。
+
+预期：
+- 模型生成回答。
+- apply_updates 没有产生 edits。
+- 不执行 auto_commit。
+
+参考分析结果：
+- add 接收两个参数并返回 a + b。
+- add 没有类型检查，支持任意实现 + 运算符的类型。
+- divide 先检查 b == 0，成立时抛出 ValueError。
+- divide 使用真除法，所以整数相除也可能返回 float。
+- 测试覆盖 add(2, 3) == 5。
+- 测试覆盖 divide(6, 2) == 3。
+- 测试覆盖 divide(1, 0) 抛出 ValueError。
+- 当前测试没有覆盖参数类型错误、浮点数和负数边界。
+
+对应逻辑：
+SwitchCoder -> AskCoder -> run_one -> format_chat_chunks -> send_message ->
+Model.send_completion -> show_send_output_stream -> 无编辑分支。
+
+注意：
+只在 code 模式下说“不要修改”并不保证不编辑；模型仍可能返回可解析的
+文件修改。需要严格只读时，必须先 /ask。
+
+完成本步骤后切回代码模式：
+
+/code
+
+
+3. 修改、lint、测试和自动提交
+
+输入：
+
 只修改 study/aider_lab/calculator.py：为 add 和 divide 添加类型检查，非 int/float 参数抛出 TypeError；保持现有测试行为不变，不要修改测试文件。
 
-允许修改时输入：y
-然后执行：
+如果 Aider 询问是否允许修改，输入：
+
+y
+
+修改完成后输入：
+
 /diff
+
 /test
 
-对应逻辑：get_edits、apply_updates、allowed_to_edit、apply_edits、auto_commit、lint、test。
+预期逻辑：
+get_edits -> apply_updates -> allowed_to_edit -> apply_edits
+-> auto_commit -> lint_edited -> cmd_test。
+
 
 4. 测试失败和反射修复
+
+输入：
+
 只修改 study/aider_lab/calculator.py，把 add 暂时改成 return a - b，用于验证自动测试失败链路。不要修改测试文件。
 
-测试失败后输入：y
+如果 Aider 询问是否修复测试错误，输入：
 
-对应逻辑：test_errors、reflected_message、run_one 反射循环、第二次 LLM 请求。
-观察 llm_exchanges\<会话目录>\ 中同一用户轮次的多组 00000N_req/res 文件。
+y
 
-5. undo、模式和 shell
+预期逻辑：
+cmd_test -> test_errors -> reflected_message ->
+run_one 反射循环 -> 第二次 LLM 请求 -> 修复。
+
+观察：
+llm_exchanges\<会话目录>\
+
+同一用户轮次可能生成多组：
+000001_req.txt / 000001_res.txt
+000002_req.txt / 000002_res.txt
+
+
+5. undo、模式切换和 shell 命令
+
+输入：
+
 /diff
+
 /undo
+
 /undo
+
+连续两次 undo 用于撤销测试失败和修复产生的提交。
+
+切换只问答模式：
+
 /ask
+
+输入：
+
 如果以后要增加 multiply 函数，需要修改哪些文件？说明测试边界，不要改代码。
+
+切回代码模式：
+
 /code
+
+执行 shell：
+
 !python -m unittest discover -s study\aider_lab -p test_*.py -v
 
-对应逻辑：Git 提交撤销、SwitchCoder、模式切换、Commands.cmd_run、run_cmd。
+对应逻辑：
+SwitchCoder、Coder.create(from_coder=...)、Commands.cmd_run、run_cmd。
 
-6. 清理历史
+
+6. 清理聊天上下文
+
+移除测试文件：
+
 /drop study\aider_lab\test_calculator.py
+
+6.1 当前进程内清空
+
 /clear
+
+然后输入：
+
 请复述我们之前讨论过的修改内容。
 
-模型不应再引用已清除的聊天历史。
+预期：
+- /clear 会清空当前 Coder 的 done_messages 和 cur_messages。
+- 新问题不再引用之前的消息。
+- 不会删除磁盘上的文件或 Git 提交。
 
-最后：
-/reset
+注意：
+如果后台 ChatSummary 已经完成或仍在运行，当前进程可能继续带入旧摘要。
+实测中曾出现 /clear 后仍然回答旧 show_greeting.py 内容，并漏掉
+calculator.py 的实际修改，这说明旧摘要没有完全失效。
+
+
+6.2 强制验证干净会话
+
+执行：
+
 /exit
 
-/reset 只清空聊天和文件上下文，不删除磁盘文件。
+重新启动一个不恢复聊天历史的新进程：
 
-主要观察：
-cur_messages、done_messages、messages、partial_response_content、
-apply_updates、auto_commit、reflected_message、Coder 切换。
+python -m aider --no-restore-chat-history --auto-test --test-cmd "python -m unittest discover -s study\aider_lab -p test_*.py -v" --verbose
+
+重新加入文件：
+
+/add study\aider_lab\calculator.py study\aider_lab\test_calculator.py
+
+切换只问答：
+
+/ask
+
+再次输入：
+
+请复述我们之前讨论过的修改内容。
+
+预期：
+- 模型不应提到旧 show_greeting.py。
+- 模型只能描述当前已加入的 calculator.py 和 test_calculator.py。
+- 这才是一次独立、可验证的新聊天会话。
+
+
+6.3 会话清理结论
+
+/clear：
+- 清理当前 Coder 的消息列表。
+- 主要用于继续使用当前进程。
+- 不保证清除已经生成或仍在执行的后台摘要。
+
+/reset：
+- 清理聊天历史并移除文件上下文。
+- 不删除磁盘文件。
+- 仍建议再用独立进程验证历史是否真的消失。
+
+/exit + 新进程：
+- 最可靠的会话边界。
+- 新进程默认不恢复聊天历史。
+- 需要时可显式使用 --restore-chat-history 恢复指定历史。
+
+
+6.4 下次获得干净环境（命令）
+
+在 PowerShell 中进入项目根目录并逐条执行。
+
+1. 恢复实验代码：
+
+Set-Location C:\Code\AI\aider_study
+Copy-Item -LiteralPath 'study\aider_lab\baseline\calculator.py.baseline' -Destination 'study\aider_lab\calculator.py' -Force
+Copy-Item -LiteralPath 'study\aider_lab\baseline\test_calculator.py.baseline' -Destination 'study\aider_lab\test_calculator.py' -Force
+
+2. 清理实验目录聊天历史：
+
+Remove-Item -LiteralPath 'study\aider_lab\.aider.chat.history.md' -Force -ErrorAction SilentlyContinue
+Remove-Item -LiteralPath 'study\aider_lab\.aider.input.history' -Force -ErrorAction SilentlyContinue
+
+3. 清理 Python 缓存：
+
+Remove-Item -LiteralPath 'C:\Code\AI\aider_study\study\aider_lab\__pycache__' -Recurse -Force -ErrorAction SilentlyContinue
+
+4. 可选：清空 LLM 交互日志：
+
+Remove-Item -LiteralPath 'C:\Code\AI\aider_study\llm_exchanges' -Recurse -Force -ErrorAction SilentlyContinue
+
+5. 验证基线：
+
+python -m unittest discover -s study\aider_lab -p test_*.py -v
+
+预期：
+
+Ran 3 tests
+OK
+
+6. 启动全新 Aider：
+
+python -m aider --no-restore-chat-history --auto-test --test-cmd "python -m unittest discover -s study\aider_lab -p test_*.py -v" --input-history-file "study\aider_lab\.aider.input.history" --chat-history-file "study\aider_lab\.aider.chat.history.md" --verbose
+
+进入 Aider 后：
+
+/add study\aider_lab\calculator.py study\aider_lab\test_calculator.py
+
+/ask
+
+然后执行第 2 步的只读问题。
+
+说明：
+- 这些命令只清理实验代码、实验聊天历史和缓存。
+- 不会自动改写 Git 提交历史。
+- 如果想让本次自动提交与主线隔离，可在启动前创建新分支：
+
+git switch -c debug-lab-run
+
+
+主要观察变量：
+
+args、main_model、cur_messages、done_messages、messages、
+partial_response_content、reflected_message、aider_edited_files、
+last_aider_commit_hash、commit_before_message。

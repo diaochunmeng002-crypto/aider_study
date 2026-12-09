@@ -1,0 +1,30 @@
+# CBP breakpoint plan
+# Goal: 按 study/aider_lab/DEBUG_SCENARIO.txt 覆盖配置、上下文、/ask、编辑、lint、测试、反射、提交、命令分派和会话清理
+# Sources:
+#   ca=study/ca_20261123_231905.txt
+#   ce=study/ce_20261123_231135.txt
+# Generated: 2026-12-09 23:33:15 +08:00
+
+[StartupAndSession]
+# 确认参数、模型、Coder、模式切换和聊天清理边界。
+aider/main.py:512
+aider/main.py:831
+aider/main.py:982
+aider/main.py:1186
+aider/commands.py:436
+
+[ContextAskAndLLM]
+# 确认命令分派、Token/RepoMap、反射循环、Prompt 和实际模型请求。
+aider/commands.py:296
+aider/commands.py:463
+aider/commands.py:1420
+aider/coders/base_coder.py:934
+aider/coders/base_coder.py:1447
+aider/models.py:1039
+
+[EditVerifyCommit]
+# 确认编辑解析、自动提交、lint 和测试失败反射。
+aider/coders/base_coder.py:1603
+aider/coders/base_coder.py:1607
+aider/coders/base_coder.py:1618
+aider/coders/base_coder.py:1635

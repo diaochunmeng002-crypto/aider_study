@@ -1,0 +1,2 @@
+# Test fixtures include parsers that Windows Smart App Control may reject.
+tests/fixtures/
