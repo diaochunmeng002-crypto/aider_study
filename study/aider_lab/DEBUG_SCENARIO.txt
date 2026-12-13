@@ -4,7 +4,8 @@ Aider Debug Lab
 新机器首次配置：
 - Python 版本：>=3.10,<3.15。
 - 安装依赖：python -m pip install -e .
-- 创建 .env，配置 AIDER_MODEL 和所选 provider 的 API Key。
+- 创建 .env，配置 AIDER_MODEL、所选 provider 的 API Key，以及
+  AIDER_CHAT_LANGUAGE=zh（避免 Windows 区域识别成英文回复）。
 - .env 不会提交，必须由每个使用者自行配置。
 - Visual Studio F5 首次使用时，可能需要右键 aider_debug_launcher.py
   并选择 Set as Startup Item。
@@ -19,7 +20,7 @@ Aider Debug Lab
 
 开始
 
-在项目根目录启动：
+在项目根目录启动（模型与聊天语言从 .env 读取；不要加 --model gpt-4o）：
 python -m aider --auto-test --test-cmd "python -m unittest discover -s study\aider_lab -p test_*.py -v" --verbose
 
 Visual Studio 也可以直接 F5，但当前 F5 配置没有 --auto-test 参数。
@@ -43,6 +44,37 @@ Visual Studio 也可以直接 F5，但当前 F5 配置没有 --auto-test 参数�
 
 对应逻辑：
 参数和模型配置、Token 统计、RepoMap、abs_fnames、chat_files。
+
+
+1.1 恢复历史记录（F5）
+
+参数在 aider_debug_launcher.py 的 DEBUG_ARGS，默认使用
+--no-restore-chat-history。
+
+1. 按 F5，输入：
+
+历史测试标记 alpha-123
+
+然后按 Shift+F5 停止调试。
+
+2. 保持默认 DEBUG_ARGS，再按 F5，输入：
+
+请复述历史测试标记 alpha-123
+
+预期：模型无法回忆，因为默认不恢复聊天历史。
+
+3. 在 aider_debug_launcher.py 中切换到 “Restore the previous chat
+   history” 对应的 DEBUG_ARGS（--restore-chat-history），保存后 F5，
+   再输入：
+
+请复述历史测试标记 alpha-123
+
+预期：模型能够恢复之前的聊天记录。
+
+断点：
+aider/coders/base_coder.py:519
+
+只有第 3 步使用 --restore-chat-history 时才会进入恢复分支。
 
 
 2. 用 /ask 只回答，不修改文件
