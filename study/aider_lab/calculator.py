@@ -1,3 +1,4 @@
+# format probe
 def _check_number(value, name: str) -> None:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise TypeError(
