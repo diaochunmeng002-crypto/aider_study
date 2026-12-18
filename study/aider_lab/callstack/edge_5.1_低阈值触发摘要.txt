@@ -1,0 +1,10 @@
+5.1 低阈值触发摘要
+返回实验：../DEBUG_SCENARIO_EDGE.md#exp-edge-5-1
+
+main.main                           # --max-chat-history-tokens
+  create ChatSummary                # main.py:958
+move_back_cur_messages
+  summarize_start                   # base_coder.py:1002
+    too_big=True
+      Thread(summarize_worker)      # base_coder.py:1011
+        ChatSummary.summarize_all   # history.py:98

@@ -1,0 +1,10 @@
+2.6 diff 格式错误
+返回实验：../DEBUG_SCENARIO_EDGE.md#exp-edge-2-6
+
+EditBlockCoder.get_edits            # editblock_coder.py:21
+  bad SEARCH/REPLACE
+    ValueError                      # editblock_coder.py:124
+      apply_updates 捕获            # base_coder.py:2323
+        reflected_message           # 错误反馈
+run_one                             # base_coder.py:924
+  while reflected_message           # 同轮再次请求

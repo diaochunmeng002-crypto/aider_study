@@ -1,0 +1,9 @@
+6.2 强制验证干净会话
+返回实验：../DEBUG_SCENARIO.md#exp-core-6-2
+
+cmd_exit                               # commands.py:1055
+  new process
+    main.main                          # main.py:454
+      Coder.create                     # base_coder.py:124
+        Coder.__init__                 # base_coder.py:299
+          restore_chat_history=false  # 跳过 base_coder.py:519

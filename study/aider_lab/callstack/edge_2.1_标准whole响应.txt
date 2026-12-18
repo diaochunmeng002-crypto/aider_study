@@ -1,0 +1,10 @@
+2.1 标准 whole 响应
+返回实验：../DEBUG_SCENARIO_EDGE.md#exp-edge-2-1
+
+send_message
+  apply_updates                        # base_coder.py:2314
+    WholeFileCoder.get_edits           # wholefile_coder.py:22
+      read filename                    # 围栏上一行
+      collect fenced lines             # wholefile_coder.py:86
+      WholeFileCoder.apply_edits       # wholefile_coder.py:124
+        InputOutput.write_text         # io.py:478

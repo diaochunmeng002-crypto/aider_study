@@ -1,0 +1,8 @@
+2.5 代码块里只写半个文件
+返回实验：../DEBUG_SCENARIO_EDGE.md#exp-edge-2-5
+
+WholeFileCoder.get_edits
+  fenced lines                      # 只做文本边界解析
+    new_lines                       # 不检查 AST / 完整性
+      apply_edits                   # wholefile_coder.py:124
+        write_text                  # 按完整新文件覆盖

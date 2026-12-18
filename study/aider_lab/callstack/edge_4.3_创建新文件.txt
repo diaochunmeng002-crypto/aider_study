@@ -1,0 +1,10 @@
+4.3 创建不存在的新文件
+返回实验：../DEBUG_SCENARIO_EDGE.md#exp-edge-4-3
+
+allowed_to_edit
+  path does not exist
+    confirm Create new file?        # base_coder.py:2224
+      No  -> 丢弃
+      Yes -> touch_file             # 非 dry-run
+        abs_fnames.add
+        maybe git add               # base_coder.py:2237

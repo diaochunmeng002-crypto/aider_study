@@ -1,0 +1,7 @@
+6.3 会话清理结论
+返回实验：../DEBUG_SCENARIO.md#exp-core-6-3
+
+cmd_clear                              # 只清 done_messages / cur_messages
+cmd_reset                              # 清消息并移除文件上下文
+cmd_exit                               # 结束当前进程
+  new process                          # 新进程边界

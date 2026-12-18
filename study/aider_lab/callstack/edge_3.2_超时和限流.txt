@@ -1,0 +1,10 @@
+3.2 超时和限流
+返回实验：../DEBUG_SCENARIO_EDGE.md#exp-edge-3-2
+
+send_message
+  Model.send_completion
+    Timeout / RateLimitError
+      get_ex_info                   # retry=True
+        backoff loop                # base_coder.py:1486
+          sleep(retry_delay)        # base_coder.py:1505
+          retry until RETRY_TIMEOUT

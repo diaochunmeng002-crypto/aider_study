@@ -1,0 +1,9 @@
+2.3 没有文件名
+返回实验：../DEBUG_SCENARIO_EDGE.md#exp-edge-2-3
+
+WholeFileCoder.get_edits
+  no filename before fence
+    saw_fname?                         # 使用前文文件名
+    单个 chat file?                    # 使用唯一文件
+      否则 ValueError                  # wholefile_coder.py:82
+        apply_updates 捕获             # 设置 reflected_message

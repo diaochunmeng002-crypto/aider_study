@@ -1,0 +1,11 @@
+1.1 恢复历史记录（F5）
+返回实验：../DEBUG_SCENARIO.md#exp-core-1-1
+
+main.main                              # 解析 --restore-chat-history
+  Coder.create                         # base_coder.py:124
+    Coder.__init__                     # base_coder.py:299
+      restore history branch           # base_coder.py:519
+        split_chat_history_markdown    # utils.py:148
+          done_messages                # 载入历史消息
+      summarize_start                  # 超过阈值时启动摘要
+        summarize_worker               # 后台执行摘要

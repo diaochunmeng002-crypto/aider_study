@@ -1,0 +1,10 @@
+3.5 提交说明或摘要模型失败
+返回实验：../DEBUG_SCENARIO_EDGE.md#exp-edge-3-5
+
+auto_commit -> GitRepo.commit -> get_commit_message
+  models fallback                   # repo.py:341
+    simple_send_with_retries        # models.py:1053
+summarize_worker -> summarize_all
+  models fallback                   # history.py:114
+    simple_send_with_retries
+      全部失败 -> ValueError        # history.py:123

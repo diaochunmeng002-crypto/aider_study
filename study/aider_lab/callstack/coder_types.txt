@@ -1,0 +1,19 @@
+Coder 类型速查
+
+Coder.create 会遍历 aider/coders/__all__，按 edit_format 匹配并创建对应 Coder。
+注册表共 14 个类：1 个基类 + 13 个可被 create 选择的 Coder。
+
+- Coder（edit_format=None）：所有 Coder 的基类，负责上下文拼装、模型调用、历史、Token、Git、测试等公共主循环，不直接由注册表创建。
+- HelpCoder（help）：回答 Aider 自身的使用和文档问题，只读且不修改文件。
+- AskCoder（ask）：对代码库做只读问答和分析，不产生文件编辑。
+- EditBlockCoder（diff）：使用 Aider 的 SEARCH/REPLACE 修改块，只解析并应用差异，不是标准 unified diff。
+- EditBlockFencedCoder（diff-fenced）：同样使用 SEARCH/REPLACE，但要求把修改块包在 Markdown 代码围栏中。
+- WholeFileCoder（whole）：要求模型返回改动文件的完整内容，Aider 解析后整文件覆盖写入。
+- PatchCoder（patch）：使用 V4A 的 *** Begin Patch、*** End Patch 补丁块完成新增、更新和删除。
+- UnifiedDiffCoder（udiff）：要求模型返回类似 diff -U0 的标准 unified diff，并按 hunk 应用修改。
+- UnifiedDiffSimpleCoder（udiff-simple）：复用 unified diff 的解析和应用逻辑，但系统提示更简化。
+- ArchitectCoder（architect）：先用架构模型分析并给出修改方案，确认后再创建编辑器 Coder 修改文件。
+- EditorEditBlockCoder（editor-diff）：只负责编辑阶段的 SEARCH/REPLACE Coder，供 architect/editor 流程使用。
+- EditorWholeFileCoder（editor-whole）：只负责编辑阶段的整文件 Coder，供 architect/editor 流程使用。
+- EditorDiffFencedCoder（editor-diff-fenced）：只负责编辑阶段的围栏 SEARCH/REPLACE Coder，供 architect/editor 流程使用。
+- ContextCoder（context）：让模型识别完成请求需要修改的现有文件，自动更新聊天文件集合并继续请求，不直接修改文件。

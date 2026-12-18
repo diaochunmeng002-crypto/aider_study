@@ -1,0 +1,10 @@
+4.5 写入失败
+返回实验：../DEBUG_SCENARIO_EDGE.md#exp-edge-4-5
+
+apply_updates                       # base_coder.py:2314
+  apply_edits
+    InputOutput.write_text          # io.py:478
+      OSError / 写盘异常
+        apply_updates except        # base_coder.py:2339
+          reflected_message
+          return edited

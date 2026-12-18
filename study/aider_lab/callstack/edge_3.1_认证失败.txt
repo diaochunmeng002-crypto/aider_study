@@ -1,0 +1,10 @@
+3.1 认证失败
+返回实验：../DEBUG_SCENARIO_EDGE.md#exp-edge-3-1
+
+send_message
+  Model.send_completion             # models.py:985
+    litellm.completion              # models.py:1041
+      AuthenticationError
+        get_ex_info                 # exceptions.py:85
+          retry=False               # exceptions.py:18
+            break                   # 不重试

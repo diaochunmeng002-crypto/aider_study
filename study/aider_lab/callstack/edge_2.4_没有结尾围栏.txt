@@ -1,0 +1,8 @@
+2.4 只有开头围栏，没有结尾围栏
+返回实验：../DEBUG_SCENARIO_EDGE.md#exp-edge-2-4
+
+WholeFileCoder.get_edits
+  opening fence
+    持续收集 new_lines
+  EOF without closing fence
+    if fname: edits.append          # wholefile_coder.py:105

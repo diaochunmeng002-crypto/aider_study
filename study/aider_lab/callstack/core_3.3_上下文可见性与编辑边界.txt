@@ -1,0 +1,10 @@
+3.3 上下文可见性与编辑边界
+返回实验：../DEBUG_SCENARIO.md#exp-core-3-3
+
+apply_updates                          # base_coder.py:2314
+  prepare_to_edit                      # base_coder.py:2287
+    allowed_to_edit                    # base_coder.py:2209
+      abs_fnames 命中                  # 直接允许
+      gitignore 命中                   # 跳过并警告
+      Create new file?                 # 新文件确认
+      Allow edits to unadded file?     # 未加入已有文件确认

@@ -1,0 +1,9 @@
+6.4 状态分层和后台摘要
+返回实验：../DEBUG_SCENARIO.md#exp-core-6-4
+
+add_assistant_reply_to_cur_messages    # 回复加入 cur_messages
+move_back_cur_messages                 # 本轮结束后归档
+  done_messages += cur_messages
+  summarize_start                      # 检查摘要阈值
+format_chat_chunks                     # 组装本次请求
+  ChatChunks.all_messages              # chunks -> messages

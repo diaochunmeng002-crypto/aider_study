@@ -1,0 +1,10 @@
+6.1 当前进程内清空
+返回实验：../DEBUG_SCENARIO.md#exp-core-6-1
+
+Commands.run
+  cmd_clear                            # commands.py:411
+    _clear_chat_history                # commands.py:435
+      done_messages = []
+      cur_messages = []
+summarize_worker                       # 后台线程可能仍在运行
+  summarize_end                        # base_coder.py:1024，后续请求时检查写回

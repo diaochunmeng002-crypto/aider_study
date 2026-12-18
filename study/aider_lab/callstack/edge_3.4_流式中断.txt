@@ -1,0 +1,8 @@
+3.4 流式响应中途中断
+返回实验：../DEBUG_SCENARIO_EDGE.md#exp-edge-3-4
+
+show_send_output_stream             # base_coder.py:1918
+  stream raises
+    send_message except             # base_coder.py:1524
+      finally                       # 计算 partial_response_content
+        return                      # 跳过后续 apply_updates

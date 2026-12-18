@@ -1,0 +1,9 @@
+6.3 .aiderignore
+返回实验：../DEBUG_SCENARIO_EDGE.md#exp-edge-6-3
+
+main.main                           # args.aiderignore -> GitRepo
+  refresh_aider_ignore              # repo.py:500
+    .aiderignore -> pathspec
+  ignored_file                       # repo.py:532
+    RepoMap 文件列表过滤             # repo.py:486
+Coder.__init__                      # 接收文件时也跳过匹配 aiderignore 的路径

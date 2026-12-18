@@ -1,0 +1,9 @@
+4.2 修改 gitignore 文件
+返回实验：../DEBUG_SCENARIO_EDGE.md#exp-edge-4-2
+
+apply_updates
+  prepare_to_edit
+    allowed_to_edit
+      GitRepo.git_ignored_file      # repo.py:523
+        repo.ignored(path)=True
+          警告并返回 None           # edit 被过滤

@@ -1,0 +1,11 @@
+3.3 空响应
+返回实验：../DEBUG_SCENARIO_EDGE.md#exp-edge-3-3
+
+Model.send_completion
+  show_send_output                  # 非流式
+    no choices                      # base_coder.py:1861
+      return
+  show_send_output_stream           # 流式
+    empty chunk                     # base_coder.py:1922
+      continue
+  partial_response_content 为空     # 后续无 edits

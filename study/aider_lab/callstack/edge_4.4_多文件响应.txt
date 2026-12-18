@@ -1,0 +1,9 @@
+4.4 一次响应提出多个文件
+返回实验：../DEBUG_SCENARIO_EDGE.md#exp-edge-4-4
+
+Coder.get_edits                     # 返回多个 edits
+  prepare_to_edit
+    for edit in edits
+      allowed_to_edit               # 逐路径判断
+      seen 缓存同一路径
+        保留获准 edit               # 被拒绝路径只过滤自身

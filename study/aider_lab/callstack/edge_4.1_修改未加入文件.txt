@@ -1,0 +1,10 @@
+4.1 修改未加入聊天的已有文件
+返回实验：../DEBUG_SCENARIO_EDGE.md#exp-edge-4-1
+
+apply_updates
+  prepare_to_edit                   # base_coder.py:2287
+    allowed_to_edit                 # base_coder.py:2209
+      existing but not in abs_fnames
+        confirm Allow edits?        # base_coder.py:2244
+          No  -> 丢弃 edit
+          Yes -> abs_fnames.add

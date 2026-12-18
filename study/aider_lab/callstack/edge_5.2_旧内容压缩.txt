@@ -1,0 +1,11 @@
+5.2 旧内容压缩、新内容保留
+返回实验：../DEBUG_SCENARIO_EDGE.md#exp-edge-5-2
+
+ChatSummary.summarize
+  summarize_real                    # history.py:33
+    split tail from message end     # history.py:46
+    keep head within model limit    # history.py:72
+      summarize_all(head)           # history.py:98
+    summary + tail fits?
+      递归 summarize_real           # history.py:96
+      消息不足 / depth > 3          # summarize_all

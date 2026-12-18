@@ -1,0 +1,12 @@
+3.2 查看修改后新增的 LLM 请求
+返回实验：../DEBUG_SCENARIO.md#exp-core-3-2
+
+send_message                           # base_coder.py:1437
+  apply_updates
+  auto_commit                          # base_coder.py:2393
+    GitRepo.commit                     # repo.py:131
+      get_commit_message               # repo.py:326
+        simple_send_with_retries       # models.py:1053，生成提交说明
+  move_back_cur_messages               # base_coder.py:1036
+    summarize_start                    # 历史超限时才进入
+      summarize_worker                 # 后台摘要请求

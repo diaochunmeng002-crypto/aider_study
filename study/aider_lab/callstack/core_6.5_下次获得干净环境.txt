@@ -1,0 +1,8 @@
+6.5 下次获得干净环境
+返回实验：../DEBUG_SCENARIO.md#exp-core-6-5
+
+Copy-Item baseline                     # 恢复 calculator / test
+Remove-Item history / cache            # 清理实验状态
+python -m unittest                     # 验证基线
+python -m aider --no-restore-chat-history
+  main.main -> Coder.create -> Coder.__init__

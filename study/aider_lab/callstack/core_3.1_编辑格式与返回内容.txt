@@ -1,0 +1,11 @@
+3.1 编辑格式与返回内容
+返回实验：../DEBUG_SCENARIO.md#exp-core-3-1
+
+Coder.create                           # edit_format -> 具体 Coder
+  WholeFileCoder + WholeFilePrompts    # whole：要求完整文件
+    get_edits                          # wholefile_coder.py:22
+      apply_updates                    # base_coder.py:2314
+        WholeFileCoder.apply_edits     # wholefile_coder.py:124
+          InputOutput.write_text       # 整文件覆盖
+  EditBlockCoder.get_edits             # diff：SEARCH/REPLACE
+  UnifiedDiffCoder.get_edits           # udiff：unified diff

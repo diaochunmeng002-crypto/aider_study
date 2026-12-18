@@ -1,0 +1,10 @@
+6.1 check_tokens 边界
+返回实验：../DEBUG_SCENARIO_EDGE.md#exp-edge-6-1
+
+send_message
+  format_messages
+    check_tokens                     # base_coder.py:1414
+      input_tokens >= max_input_tokens
+        confirm Try to proceed?      # base_coder.py:1433
+          No  -> return
+          Yes -> send model

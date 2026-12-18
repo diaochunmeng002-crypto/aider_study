@@ -1,0 +1,10 @@
+5.3 /clear 与后台线程竞态
+返回实验：../DEBUG_SCENARIO_EDGE.md#exp-edge-5-3
+
+cmd_clear -> _clear_chat_history     # done/cur 置空
+summarize_worker                     # 保存旧 summarizing_messages
+  ChatSummary.summarize
+format_chat_chunks
+  summarize_end                      # base_coder.py:1024
+    summarizing_messages == done_messages?
+      是 -> 写回旧摘要

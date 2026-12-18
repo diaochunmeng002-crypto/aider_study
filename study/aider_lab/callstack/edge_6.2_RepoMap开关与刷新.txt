@@ -1,0 +1,10 @@
+6.2 RepoMap 开关与刷新
+返回实验：../DEBUG_SCENARIO_EDGE.md#exp-edge-6-2
+
+main.main                            # --map-tokens / --map-refresh
+  Coder.create -> Coder.__init__
+    RepoMap                          # map_tokens==0 时不创建
+      get_repo_map                   # max_map_tokens<=0 -> return
+      get_ranked_tags_map            # manual / always / files / auto
+        缓存命中 -> return cached
+        未命中 -> get_ranked_tags_map_uncached

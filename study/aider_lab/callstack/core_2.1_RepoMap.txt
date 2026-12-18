@@ -1,0 +1,11 @@
+2.1 RepoMap 随请求发送及关闭对比
+返回实验：../DEBUG_SCENARIO.md#exp-core-2-1
+
+main.main                              # --map-tokens -> map_tokens
+  Coder.create                         # base_coder.py:124
+    Coder.__init__                     # map_tokens > 0 时创建 RepoMap
+      format_chat_chunks               # base_coder.py:1226
+        get_repo_messages              # base_coder.py:750
+          get_repo_map                 # base_coder.py:709
+            RepoMap.get_repo_map       # repomap.py:103
+              get_ranked_tags_map      # repomap.py:581，缓存/刷新

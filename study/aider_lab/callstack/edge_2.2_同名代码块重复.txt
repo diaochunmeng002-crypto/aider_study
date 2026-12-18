@@ -1,0 +1,8 @@
+2.2 同名代码块出现两次
+返回实验：../DEBUG_SCENARIO_EDGE.md#exp-edge-2-2
+
+WholeFileCoder.get_edits               # wholefile_coder.py:22
+  edits += block
+  refine by source                     # block -> saw -> chat
+    seen 去重                          # wholefile_coder.py:108
+      return refined_edits
