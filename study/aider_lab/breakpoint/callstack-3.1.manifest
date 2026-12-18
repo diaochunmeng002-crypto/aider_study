@@ -1,0 +1,17 @@
+# DEBUG_SCENARIO.md - 3.1 编辑格式与返回内容
+[Default]
+aider/coders/base_coder.py:192
+aider/coders/base_coder.py:2315
+aider/coders/wholefile_coder.py:23
+aider/coders/wholefile_coder.py:37
+aider/coders/wholefile_coder.py:47
+aider/coders/wholefile_coder.py:128
+
+[Diff]
+aider/coders/editblock_coder.py:25
+aider/coders/editblock_coder.py:36
+aider/coders/editblock_coder.py:53
+
+[Udiff]
+aider/coders/udiff_coder.py:56
+aider/coders/udiff_coder.py:67

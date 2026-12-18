@@ -1,0 +1,8 @@
+# DEBUG_SCENARIO.md - 6.1 当前进程内清空
+[Default]
+aider/commands.py:414
+aider/commands.py:436
+aider/commands.py:437
+aider/coders/base_coder.py:1278
+aider/coders/base_coder.py:1028
+aider/coders/base_coder.py:1031

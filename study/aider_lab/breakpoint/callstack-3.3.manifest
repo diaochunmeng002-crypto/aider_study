@@ -1,0 +1,9 @@
+# DEBUG_SCENARIO.md - 3.3 上下文可见性与编辑边界
+[Default]
+aider/coders/base_coder.py:2317
+aider/coders/base_coder.py:2319
+aider/coders/base_coder.py:2216
+aider/coders/base_coder.py:2220
+aider/coders/base_coder.py:2224
+aider/coders/base_coder.py:2244
+aider/coders/base_coder.py:2303

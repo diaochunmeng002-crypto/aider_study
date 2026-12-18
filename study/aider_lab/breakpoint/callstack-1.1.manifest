@@ -1,0 +1,7 @@
+# DEBUG_SCENARIO.md - 1.1 恢复历史记录（F5）
+[Default]
+aider/main.py:982
+aider/coders/base_coder.py:519
+aider/coders/base_coder.py:522
+aider/coders/base_coder.py:523
+aider/utils.py:149

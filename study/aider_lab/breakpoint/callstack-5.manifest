@@ -1,0 +1,10 @@
+# DEBUG_SCENARIO.md - 5. Undo、模式切换和 Shell 命令
+[Default]
+aider/commands.py:296
+aider/commands.py:290
+aider/commands.py:570
+aider/commands.py:644
+aider/commands.py:669
+aider/commands.py:1015
+aider/commands.py:1188
+aider/commands.py:200

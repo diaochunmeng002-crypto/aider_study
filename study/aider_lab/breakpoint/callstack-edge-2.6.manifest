@@ -1,0 +1,9 @@
+# DEBUG_SCENARIO_EDGE.md - 2.6 diff 格式错误
+[Default]
+aider/coders/editblock_coder.py:25
+aider/coders/editblock_coder.py:53
+aider/coders/editblock_coder.py:124
+aider/coders/base_coder.py:2315
+aider/coders/base_coder.py:2323
+aider/coders/base_coder.py:1614
+aider/coders/base_coder.py:934

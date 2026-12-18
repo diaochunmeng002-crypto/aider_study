@@ -1,0 +1,7 @@
+# DEBUG_SCENARIO.md - 6.3 会话清理结论
+[Default]
+aider/commands.py:414
+aider/commands.py:441
+aider/commands.py:442
+aider/commands.py:1058
+aider/coders/base_coder.py:519

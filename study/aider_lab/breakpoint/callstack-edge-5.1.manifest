@@ -1,0 +1,7 @@
+# DEBUG_SCENARIO_EDGE.md - 5.1 低阈值触发摘要
+[Default]
+aider/main.py:958
+aider/coders/base_coder.py:1003
+aider/coders/base_coder.py:1011
+aider/coders/base_coder.py:1017
+aider/history.py:16

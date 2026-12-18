@@ -1,0 +1,13 @@
+# DEBUG_SCENARIO.md - 2.1 RepoMap 随请求发送及关闭对比
+[Default]
+aider/main.py:973
+aider/commands.py:1420
+aider/coders/base_coder.py:498
+aider/coders/base_coder.py:724
+aider/coders/base_coder.py:752
+aider/coders/base_coder.py:1281
+aider/repomap.py:111
+aider/repomap.py:135
+aider/repomap.py:597
+aider/repomap.py:617
+aider/repomap.py:622

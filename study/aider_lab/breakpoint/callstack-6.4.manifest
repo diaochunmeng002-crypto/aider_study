@@ -1,0 +1,11 @@
+# DEBUG_SCENARIO.md - 6.4 状态分层和后台摘要
+[Default]
+aider/coders/base_coder.py:1722
+aider/coders/base_coder.py:1037
+aider/coders/base_coder.py:1038
+aider/coders/base_coder.py:1003
+aider/coders/base_coder.py:1011
+aider/coders/base_coder.py:1298
+aider/coders/base_coder.py:1448
+aider/history.py:16
+aider/history.py:37

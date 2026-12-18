@@ -1,0 +1,9 @@
+# DEBUG_SCENARIO.md - 1. 查看配置和上下文
+[Default]
+aider/main.py:831
+aider/commands.py:317
+aider/commands.py:1434
+aider/commands.py:453
+aider/commands.py:1420
+aider/commands.py:804
+aider/commands.py:1015

@@ -1,0 +1,6 @@
+# DEBUG_SCENARIO.md - 6.5 下次获得干净环境
+[Default]
+aider/main.py:512
+aider/main.py:982
+aider/coders/base_coder.py:519
+aider/coders/base_coder.py:522

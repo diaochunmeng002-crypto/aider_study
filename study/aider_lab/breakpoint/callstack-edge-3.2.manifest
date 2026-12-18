@@ -1,0 +1,7 @@
+# DEBUG_SCENARIO_EDGE.md - 3.2 超时和限流
+[Default]
+aider/models.py:1041
+aider/coders/base_coder.py:1477
+aider/coders/base_coder.py:1486
+aider/coders/base_coder.py:1488
+aider/coders/base_coder.py:1505

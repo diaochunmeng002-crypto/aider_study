@@ -1,0 +1,7 @@
+# DEBUG_SCENARIO_EDGE.md - 6.1 check_tokens 边界
+[Default]
+aider/coders/base_coder.py:1447
+aider/coders/base_coder.py:1449
+aider/coders/base_coder.py:1416
+aider/coders/base_coder.py:1433
+aider/coders/base_coder.py:1434

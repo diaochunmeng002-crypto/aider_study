@@ -1,0 +1,7 @@
+# DEBUG_SCENARIO_EDGE.md - 4.1 修改未加入聊天的已有文件
+[Default]
+aider/coders/base_coder.py:2319
+aider/coders/base_coder.py:2303
+aider/coders/base_coder.py:2244
+aider/coders/base_coder.py:2248
+aider/coders/base_coder.py:2254

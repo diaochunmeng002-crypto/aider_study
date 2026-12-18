@@ -1,0 +1,14 @@
+# DEBUG_SCENARIO.md - 3.2 查看修改后新增的 LLM 请求
+[Default]
+aider/coders/base_coder.py:1607
+aider/coders/base_coder.py:2394
+aider/coders/base_coder.py:1037
+aider/coders/base_coder.py:1038
+aider/coders/base_coder.py:1003
+aider/coders/base_coder.py:1011
+aider/coders/base_coder.py:1017
+aider/repo.py:204
+aider/repo.py:216
+aider/repo.py:361
+aider/models.py:1072
+aider/history.py:116

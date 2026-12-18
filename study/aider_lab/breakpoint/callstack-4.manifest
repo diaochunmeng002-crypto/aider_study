@@ -1,0 +1,10 @@
+# DEBUG_SCENARIO.md - 4. 测试失败和反射修复
+[Default]
+aider/coders/base_coder.py:1635
+aider/coders/base_coder.py:1638
+aider/coders/base_coder.py:1640
+aider/coders/base_coder.py:1614
+aider/commands.py:1004
+aider/coders/base_coder.py:933
+aider/coders/base_coder.py:934
+aider/coders/base_coder.py:944

@@ -1,0 +1,8 @@
+# DEBUG_SCENARIO.md - 3. 修改、lint、测试和自动提交
+[Default]
+aider/coders/base_coder.py:1603
+aider/coders/base_coder.py:1607
+aider/coders/base_coder.py:1618
+aider/coders/base_coder.py:1635
+aider/commands.py:1004
+aider/repo.py:204

@@ -1,0 +1,7 @@
+# DEBUG_SCENARIO.md - 6.2 强制验证干净会话
+[Default]
+aider/commands.py:1058
+aider/main.py:512
+aider/main.py:982
+aider/coders/base_coder.py:519
+aider/coders/base_coder.py:522

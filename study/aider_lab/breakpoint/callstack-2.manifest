@@ -1,0 +1,9 @@
+# DEBUG_SCENARIO.md - 2. 用 /ask 只回答，不修改文件
+[Default]
+aider/commands.py:1184
+aider/commands.py:1209
+aider/commands.py:200
+aider/main.py:1186
+aider/coders/base_coder.py:934
+aider/coders/base_coder.py:1447
+aider/coders/base_coder.py:2317

@@ -1,0 +1,9 @@
+# DEBUG_SCENARIO.md - 6. 清理聊天上下文
+[Default]
+aider/commands.py:925
+aider/commands.py:963
+aider/commands.py:414
+aider/commands.py:441
+aider/commands.py:442
+aider/commands.py:1057
+aider/commands.py:1058

@@ -1,0 +1,9 @@
+# DEBUG_SCENARIO_EDGE.md - 2.1 标准 whole 响应
+[Default]
+aider/coders/base_coder.py:2315
+aider/coders/base_coder.py:2317
+aider/coders/wholefile_coder.py:37
+aider/coders/wholefile_coder.py:86
+aider/coders/wholefile_coder.py:125
+aider/coders/wholefile_coder.py:128
+aider/io.py:487
