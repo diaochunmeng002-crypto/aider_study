@@ -7,6 +7,11 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Iterable, Iterator
 
+from aider.llm_exchange_markdown import (
+    render_request_markdown,
+    write_request_markdown,
+)
+
 
 EXCHANGE_DIR_NAME = "llm_exchanges"
 
@@ -130,7 +135,9 @@ class LLMExchangeLogger:
         self.error: Exception | None = None
         self.timestamp = datetime.now().astimezone()
         self.request_path: Path | None = None
+        self.request_markdown_path: Path | None = None
         self.response_path: Path | None = None
+        self.markdown_error: Exception | None = None
         self._request_file = None
         self._response_file = None
         self._closed = False
@@ -214,6 +221,32 @@ class LLMExchangeLogger:
             self._request_file = None
         except Exception as err:
             self._disable(err)
+            return
+
+        self._write_request_markdown(payload)
+
+    def _write_request_markdown(self, payload: dict[str, Any]) -> None:
+        if self.request_path is None:
+            return
+        try:
+            exchange_id = self.request_path.stem.removesuffix("_req")
+            markdown = render_request_markdown(
+                payload,
+                exchange_id=exchange_id,
+                timestamp=self.timestamp.isoformat(),
+                session=self.request_path.parent.name,
+                model=self.model,
+                stream=self.stream,
+                raw_filename=self.request_path.name,
+            )
+            self.request_markdown_path = write_request_markdown(
+                self.request_path,
+                markdown,
+            )
+        except Exception as err:
+            # The raw request/response logs remain authoritative if the
+            # generated Markdown view cannot be written.
+            self.markdown_error = err
 
     def write_response(self, response: Any) -> None:
         if not self.enabled or self._response_file is None:
