@@ -38,6 +38,7 @@ Visual Studio 也可以直接 F5，但当前 F5 配置没有 --auto-test 参数�
 !grep-ast --no-color -n "def " study/aider_lab/calculator.py
 对应逻辑：
 参数和模型配置、Token 统计、RepoMap、abs_fnames、chat_files。
+
 1.1 恢复历史记录（F5）
 参数在 aider_debug_launcher.py 的 DEBUG_ARGS，默认使用
 --no-restore-chat-history。
@@ -96,6 +97,7 @@ system、examples、done、repo、readonly_files、chat_files、cur、reminder�
 文件修改。需要严格只读时，必须先 /ask。
 完成本步骤后切回代码模式：
 /code
+
 2.1 RepoMap 随请求发送及关闭对比
 第 2 步会产生至少一份 llm_exchanges 请求文件。打开最新的 *_req.txt，
 确认其中包含 "Here are summaries of some files..." 的 RepoMap 摘要。
@@ -108,7 +110,7 @@ python -m aider --map-tokens 0 --auto-test --test-cmd "python -m unittest discov
 /add study\aider_lab\calculator.py study\aider_lab\test_calculator.py
 /tokens
 /ask
-只根据当前上下文解释 study/aider_lab/calculator.py 中 add 和 divide 的行为，以及测试覆盖了哪些情况。不要修改任何文件。
+只根据当前上下文一句话解释 study/aider_lab/calculator.py 中 add 和 divide 的行为，以及测试覆盖了哪些情况。不要修改任何文件。
 预期：
 - /tokens 显示 "Repo-map: disabled because map_tokens == 0"。
 - 新的 *_req.txt 中不再包含仓库文件摘要。
@@ -118,8 +120,7 @@ base_coder.py 的 format_chat_chunks -> get_repo_messages ->
 repomap.py 的 get_repo_map -> repo 缓存与刷新。
 
 说明：
-- 文件未变化时，本地 RepoMap 可复用缓存；但启用时仍会随每次
-  LLM 请求发送。
+- 文件未变化时，本地 RepoMap 可复用缓存；但启用时仍会随每次LLM 请求发送。
 - 项目根的 .aiderignore 当前排除了 tests/fixtures/。
 - 不要修改 .aiderignore 后忘记确认 git diff。
 
@@ -142,6 +143,7 @@ get_edits -> apply_updates -> allowed_to_edit -> apply_edits
 可设置断点：
 - WholeFileCoder.get_edits：查看模型原文如何变成 edits
 - base_coder.py: apply_updates / allowed_to_edit / apply_edits
+
 3.1 编辑格式与返回内容
 查看当前 main_model.edit_format。若为 whole，最新请求会要求模型返回
 “文件名 + 代码围栏 + 完整文件”，最新响应也会给出整个文件，而不是
@@ -154,6 +156,7 @@ get_edits -> apply_updates -> allowed_to_edit -> apply_edits
 可选 diff 对比：
 回到基线后可输入 /chat-mode diff，再重复一次修改请求，比较请求中
 的 diff 说明和响应中的代码块；结束后用 /code 切回模型默认格式。
+
 3.2 修改后为什么还会出现 LLM 请求
 主修改请求成功后，Aider 自动提交时会再调用辅助模型生成 commit
 message。该辅助请求不是一次新的用户聊天：
@@ -162,6 +165,7 @@ message。该辅助请求不是一次新的用户聊天：
 - 不携带完整聊天历史。
 如果历史消息刚好超过摘要阈值，还可能出现 ChatSummary 的后台请求。
 两者要分别查看其 system prompt，不能只按日志编号当成用户轮次。
+
 3.3 上下文可见性与编辑边界
 /add 的含义是把完整文件加入上下文，不等于操作系统级写权限。
 allowed_to_edit 的主要边界：
@@ -220,6 +224,7 @@ auto-test 等内部流程。
 6. 清理聊天上下文
 移除测试文件：
 /drop study\aider_lab\test_calculator.py
+
 6.1 当前进程内清空
 /clear
 然后输入：
@@ -232,6 +237,7 @@ auto-test 等内部流程。
 如果后台 ChatSummary 已经完成或仍在运行，当前进程可能继续带入旧摘要。
 实测中曾出现 /clear 后仍然回答旧 show_greeting.py 内容，并漏掉
 calculator.py 的实际修改，这说明旧摘要没有完全失效。
+
 6.2 强制验证干净会话
 执行：
 /exit
@@ -247,6 +253,7 @@ python -m aider --no-restore-chat-history --auto-test --test-cmd "python -m unit
 - 模型不应提到旧 show_greeting.py。
 - 模型只能描述当前已加入的 calculator.py 和 test_calculator.py。
 - 这才是一次独立、可验证的新聊天会话。
+
 6.3 会话清理结论
 /clear：
 - 清理当前 Coder 的消息列表。
@@ -260,6 +267,7 @@ python -m aider --no-restore-chat-history --auto-test --test-cmd "python -m unit
 - 最可靠的会话边界。
 - 新进程默认不恢复聊天历史。
 - 需要时可显式使用 --restore-chat-history 恢复指定历史。
+
 6.4 状态分层和后台摘要
 一次请求涉及的几层状态不是同一个东西：
 - cur_messages：当前 Coder 正在累积的消息。
@@ -278,6 +286,7 @@ python -m aider --no-restore-chat-history --auto-test --test-cmd "python -m unit
 - 最新 llm_exchanges 中 system prompt 为聊天摘要的请求
 如果刚完成修改就退出，摘要可能已经发起但后面不会被使用。Aider 按
 “会话还可能继续”的默认情况触发，并不知道你是否马上 /exit。
+
 6.5 下次获得干净环境（命令）
 在 PowerShell 中进入项目根目录并逐条执行。
 
